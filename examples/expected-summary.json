@@ -1,0 +1,81 @@
+{
+  "audio": "synthetic non-speech fixtures",
+  "results": [
+    {
+      "id": "initial",
+      "status": "selected",
+      "selected": "role_a/initial.wav"
+    },
+    {
+      "id": "medial",
+      "status": "selected",
+      "selected": "role_a/medial.wav"
+    },
+    {
+      "id": "unknown-role_b",
+      "status": "selected_with_fallback",
+      "selected": "role_b/hello.wav"
+    },
+    {
+      "id": "unknown-role_c",
+      "status": "selected_with_fallback",
+      "selected": "role_c/hello.wav"
+    },
+    {
+      "id": "playful",
+      "status": "selected",
+      "selected": "role_d/hello.wav"
+    },
+    {
+      "id": "blocked-cross-language",
+      "status": "no_reference",
+      "selected": null
+    }
+  ],
+  "triage": [
+    {
+      "relative_path": "role_a/clipped.wav",
+      "state": "reject",
+      "flags": [
+        "sustained_full_scale"
+      ]
+    },
+    {
+      "relative_path": "role_a/hard-zero.wav",
+      "state": "review",
+      "flags": [
+        "internal_hard_zero_candidate"
+      ]
+    },
+    {
+      "relative_path": "role_a/initial.wav",
+      "state": "pass_basic",
+      "flags": []
+    },
+    {
+      "relative_path": "role_a/medial.wav",
+      "state": "pass_basic",
+      "flags": []
+    },
+    {
+      "relative_path": "role_a/natural-pause.wav",
+      "state": "pass_basic",
+      "flags": []
+    },
+    {
+      "relative_path": "role_b/hello.wav",
+      "state": "pass_basic",
+      "flags": []
+    },
+    {
+      "relative_path": "role_c/hello.wav",
+      "state": "pass_basic",
+      "flags": []
+    },
+    {
+      "relative_path": "role_d/hello.wav",
+      "state": "pass_basic",
+      "flags": []
+    }
+  ]
+}

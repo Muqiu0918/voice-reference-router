@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "independent_clips": 4,
+  "counts": {
+    "tp": 2,
+    "tn": 2,
+    "fp": 0,
+    "fn": 0,
+    "abstain_positive": 0,
+    "abstain_negative": 0
+  },
+  "median_abs_endpoint_error_ms": 75.0,
+  "audits": [
+    {
+      "id": "A01",
+      "verdict": "artifact",
+      "timing_only": false,
+      "matched_artifacts": [
+        {
+          "kind": "metallic_or_buzz",
+          "truth": [
+            1.47,
+            2.03
+          ],
+          "reported": [
+            1.4,
+            1.95
+          ],
+          "onset_error_ms": -70.0,
+          "end_error_ms": -80.0,
+          "iou": 0.762
+        }
+      ],
+      "unlocalized_expected": 0,
+      "extra_findings": 0
+    },
+    {
+      "id": "A02",
+      "verdict": "artifact",
+      "timing_only": true,
+      "matched_artifacts": [
+        {
+          "kind": "metallic_or_buzz",
+          "truth": [
+            2.47,
+            3.03
+          ],
+          "reported": [
+            2.5,
+            3.1
+          ],
+          "onset_error_ms": 30.0,
+          "end_error_ms": 70.0,
+          "iou": 0.841
+        }
+      ],
+      "unlocalized_expected": 0,
+      "extra_findings": 0
+    },
+    {
+      "id": "A03",
+      "verdict": "artifact",
+      "timing_only": false,
+      "matched_artifacts": [
+        {
+          "kind": "dropout",
+          "truth": [
+            0.82,
+            0.98
+          ],
+          "reported": [
+            0.81,
+            0.97
+          ],
+          "onset_error_ms": -10.0,
+          "end_error_ms": -10.0,
+          "iou": 0.882
+        },
+        {
+          "kind": "metallic_or_buzz",
+          "truth": [
+            1.47,
+            2.03
+          ],
+          "reported": [
+            1.57,
+            2.18
+          ],
+          "onset_error_ms": 100.0,
+          "end_error_ms": 150.0,
+          "iou": 0.648
+        }
+      ],
+      "unlocalized_expected": 0,
+      "extra_findings": 0
+    },
+    {
+      "id": "A04",
+      "verdict": "clean",
+      "timing_only": false,
+      "matched_artifacts": [],
+      "unlocalized_expected": 0,
+      "extra_findings": 0
+    },
+    {
+      "id": "A05",
+      "verdict": "clean",
+      "timing_only": false,
+      "matched_artifacts": [],
+      "unlocalized_expected": 0,
+      "extra_findings": 0
+    }
+  ],
+  "timing_pairs": [
+    {
+      "source": "A01",
+      "padded": "A02",
+      "known_shift_ms": 1000,
+      "status": "matched",
+      "observed_shift_ms": [
+        1100.0,
+        1150.0
+      ],
+      "shift_error_ms": [
+        100.0,
+        150.0
+      ]
+    }
+  ],
+  "note": "These figures describe only the supplied fixtures. Model spans are review windows, not trim points."
+}

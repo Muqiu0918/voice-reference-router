@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 226" width="1200" height="226" role="img" aria-labelledby="title desc">
+<title id="title">Voice Reference Router</title>
+<desc id="desc">Three local WAV references and a highlighted route to the selected clip.</desc>
+<defs>
+  <linearGradient id="paper" x2="1" y2=".25"><stop stop-color="#f5f8f6"/><stop offset="1" stop-color="#fff5eb"/></linearGradient>
+  <linearGradient id="ink"><stop stop-color="#1d3c50"/><stop offset=".64" stop-color="#33415b"/><stop offset="1" stop-color="#a04360"/></linearGradient>
+  <path id="wave" d="M0 0v0 M7 -3v6 M14 -8v16 M21 -15v30 M28 -10v20 M35 -5v10 M42 -3v6 M49 -8v16 M56 -19v38 M63 -12v24 M70 -7v14 M77 -4v8 M84 -9v18 M91 -5v10 M98 -2v4 M105 0v0" fill="none" stroke-width="3.5" stroke-linecap="round"/>
+</defs>
+<rect width="1200" height="226" fill="url(#paper)" rx="16"/>
+<g fill="none" stroke="#e0b999" stroke-width="1.2"><path d="M41 187H666 M41 38H123 M483 38H666"/></g>
+<g font-family="ui-monospace,Menlo,Consolas,monospace" font-size="16" fill="#75685f" letter-spacing="3"><text x="150" y="44">TTS  /  REFERENCE SELECTION</text></g>
+<text x="40" y="119" font-family="Georgia,'Times New Roman',serif" font-size="54" font-weight="bold" letter-spacing="-2" fill="url(#ink)">Voice Reference Router</text>
+<text x="44" y="160" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif" font-size="21" fill="#436071">Local WAV library   ·   Per-line matching   ·   JSON output</text>
+<g stroke="#a5b7b6" fill="none" stroke-width="2">
+  <path d="M856 52H880C929 52 908 113 956 113M856 174H880C929 174 908 113 956 113"/>
+  <use href="#wave" transform="translate(729 52) scale(1 .8)"/><use href="#wave" transform="translate(834 174) scale(-1 .7)"/>
+</g>
+<g stroke="#a1415f" stroke-width="2.5" fill="none">
+  <rect x="707" y="85" width="150" height="56" rx="12" fill="#f9e8e8" stroke="none"/>
+  <use href="#wave" x="729" y="113"/>
+  <path d="M857 113H982M973 106L982 113L973 120" stroke-linecap="round"/>
+  <circle cx="922" cy="113" r="5" fill="#a1415f"/>
+  <rect x="1000" y="67" width="159" height="92" rx="15" fill="#fffdf8" stroke="#bd7185" stroke-width="1.5"/>
+  <use href="#wave" x="1027" y="101"/>
+</g>
+<text x="1080" y="143" text-anchor="middle" font-family="Menlo,monospace" font-weight="bold" font-size="14" letter-spacing="2" fill="#8d3a53">SELECTED</text>
+</svg>

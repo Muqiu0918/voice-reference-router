@@ -1,0 +1,66 @@
+name: Package and offline CLI checks
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  PYTHONUTF8: "1"
+  PYTHONDONTWRITEBYTECODE: "1"
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+
+jobs:
+  core:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15, windows-2025]
+        python: ["3.10", "3.14"]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Check tracked source scope
+        run: python tools/check_scope.py --tracked
+      - name: Build wheel and source distribution
+        run: |
+          python -m pip install build
+          python -m build
+      - name: Inspect distributions
+        run: python tools/check_scope.py --distributions dist
+      - name: Install wheel without external dependencies
+        run: python tools/check_cli.py --install-wheel dist
+      - name: Verify installed CLI with synthetic WAVs
+        run: python tools/check_cli.py
+      - name: Run offline regression tests
+        run: python -m unittest discover -s tests -v
+  optional-signal-and-export:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Install optional signal and export dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y ffmpeg
+          python -m pip install '.[spectral]'
+      - name: Verify optional test prerequisites
+        run: |
+          python -c "import numpy; print(numpy.__version__)"
+          ffmpeg -version
+      - name: Run signal and export regression tests
+        run: python -m unittest discover -s tests -v

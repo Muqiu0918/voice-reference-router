@@ -1,0 +1,61 @@
+[
+  {
+    "id": "A01",
+    "backend": "gpt-6.3-astra",
+    "findings": [
+      {
+        "kind": "metallic_or_buzz",
+        "start": 1.4,
+        "end": 1.95
+      }
+    ],
+    "verdict": "artifact"
+  },
+  {
+    "id": "A02",
+    "backend": "gpt-6.3-astra",
+    "findings": [
+      {
+        "kind": "metallic_or_buzz",
+        "start": 2.5,
+        "end": 3.1
+      }
+    ],
+    "verdict": "artifact"
+  },
+  {
+    "id": "A03",
+    "backend": "gpt-6.3-astra",
+    "findings": [
+      {
+        "kind": "dropout",
+        "start": 0.81,
+        "end": 0.97
+      },
+      {
+        "kind": "metallic_or_buzz",
+        "start": 1.57,
+        "end": 2.18
+      }
+    ],
+    "verdict": "artifact"
+  },
+  {
+    "id": "A04",
+    "backend": "gpt-6.3-astra",
+    "findings": [],
+    "verdict": "clean"
+  },
+  {
+    "id": "A05",
+    "backend": "gpt-6.3-astra",
+    "findings": [
+      {
+        "kind": "normal_pause",
+        "start": 1.1,
+        "end": 1.56
+      }
+    ],
+    "verdict": "clean"
+  }
+]
