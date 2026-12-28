@@ -59,7 +59,8 @@ class Guard(unittest.TestCase):
         self.t=make_priority_target(role="role_a",language="ja",text=self.line,emotion="sad",intent="comfort",
              intensity=2,intensity_tolerance=1,reason="fixture",context=["standalone fixture",self.line])
         self.s=EngineSpec("mock","voice_only","role_a","ja","id",allow_retry=True)
-        self.p=next(self.root.rglob("*.wav"))
+        # Directory order varies by filesystem and may put clipped.wav first.
+        self.p = self.root / "role_a" / "initial.wav"
         self.ticket=g.request(self.s,self.t,model="mock-v1",seed=1)
         self.bound=g.binding(self.p,self.ticket)
         self.ok=proof(self.bound,self.t)
