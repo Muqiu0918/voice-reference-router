@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=65"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "voice-reference-router"
+version = "0.2.0a12"
+description = "Select local WAV references for TTS by speaker, language, tone and filler position."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+authors = [{name = "Muqiu0918"}]
+keywords = ["tts", "reference-audio", "speech", "voice-selection", "wav"]
+dependencies = []
+
+[project.optional-dependencies]
+spectral = ["numpy>=1.24,<3"]
+asr = ["faster-whisper>=1.0,<2"]
+
+[project.scripts]
+voice-ref = "voice_reference_router.cli:main"
+voice-guard = "voice_reference_router.guard_cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[project.urls]
+Repository = "https://github.com/Muqiu0918/voice-reference-router"
+Issues = "https://github.com/Muqiu0918/voice-reference-router/issues"
+Releases = "https://github.com/Muqiu0918/voice-reference-router/releases"

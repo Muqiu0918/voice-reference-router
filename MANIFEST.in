@@ -1,0 +1,7 @@
+include README.md README.en.md RELEASE.md LICENSE
+include .github/workflows/checks.yml
+include docs/routing.svg docs/integration.md
+recursive-include examples *.py *.json
+recursive-include tests test_*.py
+recursive-include tools *.py
+global-exclude *.wav *.flac *.mp3 *.mp4 *.pth *.pt *.ckpt *.safetensors
